@@ -15,11 +15,67 @@ aside h2{margin:0 8px 12px;font-size:13px;letter-spacing:.08em;text-transform:up
 main{padding:30px;min-width:0}.hero{position:relative;background:var(--dark);color:#fff;border-radius:18px;padding:30px;overflow:hidden;box-shadow:var(--shadow);display:flex;justify-content:space-between;gap:24px;align-items:center}.hero:after{content:"{ }";font:180px/1 monospace;position:absolute;right:20px;top:-18px;color:#ffffff0c;pointer-events:none}.eyebrow{text-transform:uppercase;font-size:11px;letter-spacing:.14em;color:#a8e7d0;font-weight:800}.hero h1{font-size:clamp(27px,4vw,43px);letter-spacing:-.045em;margin:5px 0}.hero p{margin:0;color:#c1dccc}.progress{min-width:140px;text-align:right;z-index:1}.progress strong{font-size:32px;letter-spacing:-.05em}.track{background:#ffffff26;height:7px;border-radius:8px;overflow:hidden;margin:6px 0}.fill{height:100%;background:#a8e7d0;width:0%;transition:width .25s}
 .reader{margin-top:22px;background:var(--surface);border:1px solid var(--border);border-radius:15px;overflow:hidden;box-shadow:var(--shadow)}.reader-head{padding:19px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.reader h2{margin:3px 0;font-size:24px;letter-spacing:-.035em}.module-label{font-size:12px;color:var(--primary);font-weight:800;letter-spacing:.07em;text-transform:uppercase}.actions{display:flex;gap:8px;flex-wrap:wrap}.primary{background:var(--primary);color:var(--surface);border-color:var(--primary);font-weight:700}.secondary{display:inline-flex;align-items:center;text-decoration:none;border:1px solid var(--border);border-radius:9px;padding:10px 13px;color:var(--ink)}.viewer{background:var(--bg);border-top:1px solid var(--border);height: min(850px, 76vh);min-height:420px;position:relative}iframe{border:0;width:100%;height:100%;display:block}.empty{height:100%;display:grid;place-items:center;padding:25px;text-align:center}.empty-inner{max-width:480px}.doc-icon{width:64px;height:64px;border-radius:16px;background:var(--accent);display:grid;place-items:center;margin:0 auto 18px;color:var(--primary);font-size:28px}.empty h3{font-size:24px;margin:3px 0}.empty p{color:var(--muted)}.foot{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;gap:12px;flex-wrap:wrap}.notice{margin-top:16px;color:var(--muted);font-size:13px}.file-status{padding:11px 8px;margin-top:12px;border-top:1px solid var(--border);color:var(--muted);font-size:12px}.mobile-toggle{display:none}
 @media(max-width:760px){header{padding:0 14px}.brand{font-size:16px}.brand small{display:none}.header-actions button{font-size:12px;padding:8px}.layout{grid-template-columns:1fr}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);display:none}aside.open{display:block}.mobile-toggle{display:inline-block}main{padding:16px}.hero{padding:19px;display:block}.progress{text-align:left;margin-top:16px}.progress strong{font-size:23px}.reader-head{padding:14px}.reader h2{font-size:21px}.viewer{height:70vh}.foot{padding:12px 14px}.logo{width:34px;height:34px}}
-</style></head>
+</style><style>.ejercicio{padding:18px 22px;border-top:1px solid var(--border)}.ejercicio h3{margin:0 0 4px;font-size:17px}.ejercicio p{margin:0 0 8px;max-width:75ch}.ejercicio summary{cursor:pointer;color:var(--primary);font-weight:700;width:fit-content}.ejercicio pre{margin:10px 0;padding:14px 16px;background:var(--bg);border:1px solid var(--border);border-radius:9px;overflow:auto;font:14px/1.6 ui-monospace,Consolas,Menlo,monospace}</style>
+</head>
 <body><header><div class="brand"><div class="logo">&gt;_</div><div>Programando en Python<small>Biblioteca de estudio</small></div></div><div class="header-actions"><button class="mobile-toggle" id="menu" aria-expanded="false">Capítulos</button><button id="theme" aria-label="Cambiar tema">☾ Tema</button></div></header>
 <div class="layout"><aside id="sidebar"><h2>Contenido del libro</h2><input class="search" id="search" placeholder="Buscar capítulos…" aria-label="Buscar capítulos"><nav id="chapters" aria-label="Capítulos"></nav><div class="file-status"><strong id="count">12 de 12 PDF disponibles</strong><br><span>Capítulos disponibles para leer en línea.</span></div></aside>
 <main><section class="hero"><div><div class="eyebrow">Tercera edición · Wiley</div><h1>Python for Everyone</h1><p>Cay S. Horstmann · Rance D. Necaise</p></div><div class="progress"><strong id="percent">0%</strong><div class="track"><div class="fill" id="fill"></div></div><small id="completed">0 / 12 completados</small></div></section>
 <section class="reader"><div class="reader-head"><div><div class="module-label" id="label"></div><h2 id="title"></h2><div class="mini" id="subtitle"></div></div><div class="actions"><a class="secondary" id="download" hidden>Descargar PDF</a><a class="secondary" id="open" target="_blank" rel="noopener" hidden>Abrir PDF ↗</a><button class="primary" id="complete">Marcar completado</button></div></div><div class="viewer" id="viewer"><iframe id="frame" title="Visor PDF del capítulo" hidden></iframe></div><div class="foot"><button id="prev">← Anterior</button><span class="mini" id="position"></span><button id="next">Siguiente →</button></div></section>
+<section class="reader" id="ejercicios" hidden><div class="reader-head"><div><div class="module-label">Práctica</div><h2>Ejercicios resueltos</h2><div class="mini">Intenta cada uno antes de abrir la solución.</div></div></div>
+<article class="ejercicio"><h3>1. Dividir la cuenta</h3><p>Pide el total de una cuenta y la cantidad de personas. Agrega un 10 % de propina y muestra cuánto paga cada persona, sin decimales.</p><details><summary>Ver solución</summary><pre><code>total = float(input("Total de la cuenta: "))
+personas = int(input("Cantidad de personas: "))
+
+con_propina = total * 1.10
+por_persona = con_propina / personas
+
+print(f"Cada persona paga ${por_persona:.0f}")</code></pre><p class="mini">Ejemplo de ejecución:</p><pre>Total de la cuenta: 36000
+Cantidad de personas: 4
+Cada persona paga $9900</pre></details></article>
+<article class="ejercicio"><h3>2. De Celsius a Fahrenheit</h3><p>Pide una temperatura en grados Celsius y muéstrala en Fahrenheit con un decimal. Se multiplica por 9/5 y se suma 32.</p><details><summary>Ver solución</summary><pre><code>celsius = float(input("Grados Celsius: "))
+fahrenheit = celsius * 9 / 5 + 32
+print(f"{celsius} °C son {fahrenheit:.1f} °F")</code></pre><p class="mini">Ejemplo de ejecución:</p><pre>Grados Celsius: 18
+18.0 °C son 64.4 °F</pre></details></article>
+<article class="ejercicio"><h3>3. Horas, minutos y segundos</h3><p>Pide una cantidad de segundos y muéstrala en horas, minutos y segundos. Usa // para la parte entera y % para lo que sobra.</p><details><summary>Ver solución</summary><pre><code>total = int(input("Segundos: "))
+
+horas = total // 3600
+minutos = total % 3600 // 60
+segundos = total % 60
+
+print(f"{horas} h {minutos} min {segundos} s")</code></pre><p class="mini">Ejemplo de ejecución:</p><pre>Segundos: 7384
+2 h 3 min 4 s</pre></details></article>
+<article class="ejercicio"><h3>4. Billetes del cajero</h3><p>Pide un monto múltiplo de 1.000 y calcula cuántos billetes de $20.000, $10.000, $5.000, $2.000 y $1.000 se necesitan, usando la menor cantidad posible.</p><details><summary>Ver solución</summary><pre><code>monto = int(input("Monto: "))
+
+print("De 20000:", monto // 20000)
+monto = monto % 20000
+print("De 10000:", monto // 10000)
+monto = monto % 10000
+print("De 5000:", monto // 5000)
+monto = monto % 5000
+print("De 2000:", monto // 2000)
+monto = monto % 2000
+print("De 1000:", monto // 1000)</code></pre><p class="mini">Ejemplo de ejecución:</p><pre>Monto: 87000
+De 20000: 4
+De 10000: 0
+De 5000: 1
+De 2000: 1
+De 1000: 0</pre></details></article>
+<article class="ejercicio"><h3>5. Iniciales</h3><p>Pide un nombre y un apellido, y muestra sus iniciales en mayúscula, cada una seguida de un punto.</p><details><summary>Ver solución</summary><pre><code>nombre = input("Nombre: ")
+apellido = input("Apellido: ")
+
+iniciales = f"{nombre[0]}. {apellido[0]}."
+print(iniciales.upper())</code></pre><p class="mini">Ejemplo de ejecución:</p><pre>Nombre: gabriela
+Apellido: mistral
+G. M.</pre></details></article>
+<article class="ejercicio"><h3>6. Crear un correo</h3><p>Pide un nombre y un apellido, y arma un correo con la primera letra del nombre, el apellido completo y @ejemplo.cl, todo en minúsculas y sin espacios.</p><details><summary>Ver solución</summary><pre><code>nombre = input("Nombre: ")
+apellido = input("Apellido: ")
+
+usuario = nombre[0] + apellido.replace(" ", "")
+correo = usuario.lower() + "@ejemplo.cl"
+
+print("Tu correo es", correo)</code></pre><p class="mini">Ejemplo de ejecución:</p><pre>Nombre: Violeta
+Apellido: De la Parra
+Tu correo es vdelaparra@ejemplo.cl</pre></details></article>
+</section>
 <p class="notice">Python for Everyone, 3.ª edición. Cay S. Horstmann y Rance D. Necaise, Wiley (2019). Si tu navegador no muestra el PDF integrado, usa «Abrir PDF».</p></main></div>
 <script>
 const chapters=[
@@ -31,7 +87,7 @@ let current=Math.max(0,Math.min(11,get('pep-current',0))),done=new Set(get('pep-
 
 function render(){let c=chapters[current],q=$('search').value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 $('chapters').replaceChildren(...chapters.map((x,i)=>({x,i})).filter(({x,i})=>(pad(i+1)+' '+x[0]+' '+x[1]).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q)).map(({x,i})=>{let b=document.createElement('button');b.className='chapter'+(i===current?' active':'');b.innerHTML='<span class="n">'+pad(i+1)+'</span><span class="name">'+x[0]+'</span><span class="done">'+(done.has(i)?'✓':'')+'</span>';b.setAttribute('aria-current',i===current?'page':'false');b.onclick=()=>select(i);return b}));
-$('label').textContent='Capítulo '+pad(current+1);$('title').textContent=c[0];$('subtitle').textContent=(current===1?'Traducción al español':c[1])+' · '+c[2]+' páginas';$('position').textContent='Capítulo '+(current+1)+' de 12';$('prev').disabled=current===0;$('next').disabled=current===11;$('complete').textContent=done.has(current)?'✓ Completado':'Marcar completado';let p=Math.round(done.size/12*100);$('percent').textContent=p+'%';$('fill').style.width=p+'%';$('completed').textContent=done.size+' / 12 completados';$('count').textContent='12 de 12 PDF disponibles'}
+$('ejercicios').hidden=current!==1;$('label').textContent='Capítulo '+pad(current+1);$('title').textContent=c[0];$('subtitle').textContent=(current===1?'Traducción al español':c[1])+' · '+c[2]+' páginas';$('position').textContent='Capítulo '+(current+1)+' de 12';$('prev').disabled=current===0;$('next').disabled=current===11;$('complete').textContent=done.has(current)?'✓ Completado':'Marcar completado';let p=Math.round(done.size/12*100);$('percent').textContent=p+'%';$('fill').style.width=p+'%';$('completed').textContent=done.size+' / 12 completados';$('count').textContent='12 de 12 PDF disponibles'}
 function reveal(){const src='pdfs/'+name(current);$('frame').hidden=false;$('open').hidden=false;$('download').hidden=false;$('frame').src=src;$('open').href=src;$('download').href=src;$('download').download=name(current)}
 function select(i){current=i;save('pep-current',i);render();reveal();$('sidebar').classList.remove('open');$('menu').setAttribute('aria-expanded','false')}
 $('search').oninput=render;$('prev').onclick=()=>select(current-1);$('next').onclick=()=>select(current+1);$('complete').onclick=()=>{done.has(current)?done.delete(current):done.add(current);save('pep-done',[...done]);render()};$('menu').onclick=()=>{$('menu').setAttribute('aria-expanded',$('sidebar').classList.toggle('open'))};

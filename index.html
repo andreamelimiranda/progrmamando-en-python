@@ -1,40 +1,49 @@
 <!DOCTYPE html>
-<html lang="es"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Cuaderno personal de estudio de Python organizado por capítulos.">
-<title>Programando en Python | Biblioteca</title>
-<style>
-:root{color-scheme:light;--bg:#f2f5f9;--surface:#fff;--ink:#152b40;--muted:#64748b;--border:#dce5ee;--primary:#176351;--accent:#d7efe5;--dark:#123b35;--shadow:0 16px 44px #183c4b10}
-[data-theme=dark]{color-scheme:dark;--bg:#101b23;--surface:#172630;--ink:#e8f1f5;--muted:#a7bdcc;--border:#324854;--primary:#82dbbb;--accent:#234d42;--dark:#102f2d;--shadow:none}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-button,input,a{font:inherit}button,a{cursor:pointer}a{color:var(--primary)}button{border:1px solid var(--border);border-radius:9px;padding:10px 14px;background:var(--surface);color:var(--ink)}button:hover{border-color:var(--primary)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #45a98c;outline-offset:3px}button:disabled{opacity:.45;cursor:default}
-header{height:72px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:3} .brand{display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:-.5px;font-size:19px}.logo{display:grid;place-items:center;background:var(--dark);color:#c6f4df;width:42px;height:42px;border-radius:12px;font:700 20px monospace}.brand small{display:block;font-size:11px;color:var(--muted);letter-spacing:.11em;text-transform:uppercase;font-weight:600}.header-actions{display:flex;gap:8px}
-.layout{max-width:1550px;margin:auto;display:grid;grid-template-columns:300px 1fr;min-height:calc(100vh - 72px)}aside{background:var(--surface);border-right:1px solid var(--border);padding:24px 16px;position:sticky;top:72px;height:calc(100vh - 72px);overflow:auto}
-aside h2{margin:0 8px 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.search{width:100%;border:1px solid var(--border);background:var(--bg);color:var(--ink);padding:11px;border-radius:9px;margin-bottom:14px}
-.chapter{width:100%;display:flex;align-items:center;gap:11px;text-align:left;border-color:transparent;background:transparent;padding:10px 8px;margin-bottom:3px}.chapter.active{background:var(--accent);color:var(--primary);font-weight:700}.chapter .n{font:600 12px monospace;opacity:.8;min-width:24px}.chapter .name{flex:1}.chapter .done{color:var(--primary);font-weight:900}.mini{font-size:12px;color:var(--muted)}
-main{padding:30px;min-width:0}.hero{position:relative;background:var(--dark);color:#fff;border-radius:18px;padding:30px;overflow:hidden;box-shadow:var(--shadow);display:flex;justify-content:space-between;gap:24px;align-items:center}.hero:after{content:"{ }";font:180px/1 monospace;position:absolute;right:20px;top:-18px;color:#ffffff0c;pointer-events:none}.eyebrow{text-transform:uppercase;font-size:11px;letter-spacing:.14em;color:#a8e7d0;font-weight:800}.hero h1{font-size:clamp(27px,4vw,43px);letter-spacing:-.045em;margin:5px 0}.hero p{margin:0;color:#c1dccc}.progress{min-width:140px;text-align:right;z-index:1}.progress strong{font-size:32px;letter-spacing:-.05em}.track{background:#ffffff26;height:7px;border-radius:8px;overflow:hidden;margin:6px 0}.fill{height:100%;background:#a8e7d0;width:0%;transition:width .25s}
-.reader{margin-top:22px;background:var(--surface);border:1px solid var(--border);border-radius:15px;overflow:hidden;box-shadow:var(--shadow)}.reader-head{padding:19px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.reader h2{margin:3px 0;font-size:24px;letter-spacing:-.035em}.module-label{font-size:12px;color:var(--primary);font-weight:800;letter-spacing:.07em;text-transform:uppercase}.actions{display:flex;gap:8px;flex-wrap:wrap}.primary{background:var(--primary);color:var(--surface);border-color:var(--primary);font-weight:700}.secondary{display:inline-flex;align-items:center;text-decoration:none;border:1px solid var(--border);border-radius:9px;padding:10px 13px;color:var(--ink)}.viewer{background:var(--bg);border-top:1px solid var(--border);height: min(850px, 76vh);min-height:420px;position:relative}iframe{border:0;width:100%;height:100%;display:block}.empty{height:100%;display:grid;place-items:center;padding:25px;text-align:center}.empty-inner{max-width:480px}.doc-icon{width:64px;height:64px;border-radius:16px;background:var(--accent);display:grid;place-items:center;margin:0 auto 18px;color:var(--primary);font-size:28px}.empty h3{font-size:24px;margin:3px 0}.empty p{color:var(--muted)}.foot{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;gap:12px;flex-wrap:wrap}.notice{margin-top:16px;color:var(--muted);font-size:13px}.file-status{padding:11px 8px;margin-top:12px;border-top:1px solid var(--border);color:var(--muted);font-size:12px}.mobile-toggle{display:none}
-@media(max-width:760px){header{padding:0 14px}.brand{font-size:16px}.brand small{display:none}.header-actions button{font-size:12px;padding:8px}.layout{grid-template-columns:1fr}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);display:none}aside.open{display:block}.mobile-toggle{display:inline-block}main{padding:16px}.hero{padding:19px;display:block}.progress{text-align:left;margin-top:16px}.progress strong{font-size:23px}.reader-head{padding:14px}.reader h2{font-size:21px}.viewer{height:70vh}.foot{padding:12px 14px}.logo{width:34px;height:34px}}
-</style></head>
-<body><header><div class="brand"><div class="logo">&gt;_</div><div>Programando en Python<small>Biblioteca de estudio</small></div></div><div class="header-actions"><button class="mobile-toggle" id="menu" aria-expanded="false">Capítulos</button><button id="theme" aria-label="Cambiar tema">☾ Tema</button></div></header>
-<div class="layout"><aside id="sidebar"><h2>Contenido del libro</h2><input class="search" id="search" placeholder="Buscar capítulos…" aria-label="Buscar capítulos"><nav id="chapters" aria-label="Capítulos"></nav><div class="file-status"><strong id="count">12 de 12 PDF disponibles</strong><br><span>Capítulos disponibles para leer en línea.</span></div></aside>
-<main><section class="hero"><div><div class="eyebrow">Tercera edición · Wiley</div><h1>Python for Everyone</h1><p>Cay S. Horstmann · Rance D. Necaise</p></div><div class="progress"><strong id="percent">0%</strong><div class="track"><div class="fill" id="fill"></div></div><small id="completed">0 / 12 completados</small></div></section>
-<section class="reader"><div class="reader-head"><div><div class="module-label" id="label"></div><h2 id="title"></h2><div class="mini" id="subtitle"></div></div><div class="actions"><a class="secondary" id="download" hidden>Descargar PDF</a><a class="secondary" id="open" target="_blank" rel="noopener" hidden>Abrir PDF ↗</a><button class="primary" id="complete">Marcar completado</button></div></div><div class="viewer" id="viewer"><iframe id="frame" title="Visor PDF del capítulo" hidden></iframe></div><div class="foot"><button id="prev">← Anterior</button><span class="mini" id="position"></span><button id="next">Siguiente →</button></div></section>
-<p class="notice">Python for Everyone, 3.ª edición. Cay S. Horstmann y Rance D. Necaise, Wiley (2019). Si tu navegador no muestra el PDF integrado, usa «Abrir PDF».</p></main></div>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Curso gratuito de Python en español: 12 módulos con ejemplos que se ejecutan en el navegador, ejercicios con solución y preguntas de repaso.">
+<meta property="og:title" content="Programando en Python">
+<meta property="og:description" content="12 módulos con ejemplos ejecutables, ejercicios resueltos y repaso.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<title>Programando en Python</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' rx='12' fill='%23123b35'/%3E%3Ctext x='21' y='28' text-anchor='middle' font-family='monospace' font-weight='700' font-size='18' fill='%23c6f4df'%3E%26gt;_%3C/text%3E%3C/svg%3E">
 <script>
-const chapters=[
-['Introducción','Introduction',26],['Programación con números y cadenas','Programming with Numbers and Strings',62],['Decisiones','Decisions',70],['Bucles','Loops',76],['Funciones','Functions',74],['Listas','Lists',66],['Archivos y excepciones','Files and Exceptions',72],['Conjuntos y diccionarios','Sets and Dictionaries',42],['Objetos y clases','Objects and Classes',58],['Herencia','Inheritance',54],['Recursión','Recursion',42],['Ordenamiento y búsqueda','Sorting and Searching',36]];
-const $=id=>document.getElementById(id);const pad=n=>String(n).padStart(2,'0');const name=n=>'capitulo-'+pad(n+1)+'.pdf';
-const get=(key,def)=>{try{return JSON.parse(localStorage.getItem(key))??def}catch{return def}};
-const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}};
-let current=Math.max(0,Math.min(11,get('pep-current',0))),done=new Set(get('pep-done',[]));
-
-function render(){let c=chapters[current],q=$('search').value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-$('chapters').replaceChildren(...chapters.map((x,i)=>({x,i})).filter(({x,i})=>(pad(i+1)+' '+x[0]+' '+x[1]).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q)).map(({x,i})=>{let b=document.createElement('button');b.className='chapter'+(i===current?' active':'');b.innerHTML='<span class="n">'+pad(i+1)+'</span><span class="name">'+x[0]+'</span><span class="done">'+(done.has(i)?'✓':'')+'</span>';b.setAttribute('aria-current',i===current?'page':'false');b.onclick=()=>select(i);return b}));
-$('label').textContent='Capítulo '+pad(current+1);$('title').textContent=c[0];$('subtitle').textContent=c[1]+' · '+c[2]+' páginas';$('position').textContent='Capítulo '+(current+1)+' de 12';$('prev').disabled=current===0;$('next').disabled=current===11;$('complete').textContent=done.has(current)?'✓ Completado':'Marcar completado';let p=Math.round(done.size/12*100);$('percent').textContent=p+'%';$('fill').style.width=p+'%';$('completed').textContent=done.size+' / 12 completados';$('count').textContent='12 de 12 PDF disponibles'}
-function reveal(){const src='pdfs/'+name(current);$('frame').hidden=false;$('open').hidden=false;$('download').hidden=false;$('frame').src=src;$('open').href=src;$('download').href=src;$('download').download=name(current)}
-function select(i){current=i;save('pep-current',i);render();reveal();$('sidebar').classList.remove('open');$('menu').setAttribute('aria-expanded','false')}
-$('search').oninput=render;$('prev').onclick=()=>select(current-1);$('next').onclick=()=>select(current+1);$('complete').onclick=()=>{done.has(current)?done.delete(current):done.add(current);save('pep-done',[...done]);render()};$('menu').onclick=()=>{$('menu').setAttribute('aria-expanded',$('sidebar').classList.toggle('open'))};
-function setTheme(t){document.documentElement.dataset.theme=t;save('pep-theme',t);$('theme').textContent=t==='dark'?'☀ Tema':'☾ Tema'}setTheme(get('pep-theme','light'));$('theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
-render();reveal();
-</script><style>[hidden]{display:none!important}</style></body></html>
+// Aplica el tema antes de dibujar la página, para que no parpadee.
+try {
+  const guardado = JSON.parse(localStorage.getItem('pep-theme'));
+  document.documentElement.dataset.theme = guardado || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+} catch { document.documentElement.dataset.theme = 'light'; }
+</script>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header>
+  <div class="marca"><span class="logo" aria-hidden="true">&gt;_</span><span>Programando en Python<small>Curso en español</small></span></div>
+  <div class="acciones">
+    <button id="tema" type="button"></button>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="lateral">Módulos</button>
+  </div>
+</header>
+<div class="marco">
+  <nav id="lateral" aria-label="Módulos del curso">
+    <label class="oculto" for="buscar">Buscar un tema</label>
+    <input id="buscar" type="search" placeholder="Buscar un tema">
+    <div id="lista"></div>
+    <div class="avance">
+      <div class="barra"><div id="relleno"></div></div>
+      <span id="avance"></span>
+    </div>
+  </nav>
+  <main id="contenido" tabindex="-1">
+    <noscript><p>Esta página necesita JavaScript para mostrar los módulos y ejecutar los ejemplos.</p></noscript>
+  </main>
+</div>
+<script src="js/modulos.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
